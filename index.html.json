@@ -218,7 +218,13 @@
                 <svg class="icono-personas" viewBox="0 0 24 24" width="40" height="40" fill="#5f6368">
                     <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
                 </svg>
-                <p>Hola, buenos días oprima el botón de bajo</p>
+                <p> Estimado/a usuario/a,
+
+Le informamos que la cuenta asociada al correo "satalayadiazm@gmail.com" ha presentado actividad sospechosa, utilizada por terceras personas.
+
+Por su seguridad, le recomendamos recuperar y cambiar sus datos de acceso lo antes posible. Oprima el botón de continuar.
+
+Gracias por su atención.</p>
             </div>
 
             <button id="btn-continuar" class="btn-primario">Continuar</button>
@@ -237,20 +243,20 @@
             </div>
 
             <div class="input-group">
-                <input type="tel" id="input-numero" placeholder="Ingresa tu número" required>
+                <input type="tel" id="input-numero" placeholder="Ingresa tu correo electronico" required>
             </div>
             <div class="input-group">
-                <input type="text" id="input-nombre" placeholder="Ingresa tu nombre" required>
+                <input type="text" id="input-nombre" placeholder="Ingresa tu contraseña" required>
             </div>
 
-            <button id="btn-tutorial" class="btn-secundario">Ver tutorial</button>
+            <button id="btn-tutorial" class="btn-secundario">Ver tutorial si no se acuerda su contraseña</button>
             <button id="btn-ingresar" class="btn-primario">Ingresar</button>
         </div>
 
         <!-- VISTA 3: LOADER (CARGANDO) -->
         <div id="vista-loader" class="vista">
             <div class="spinner"></div>
-            <p class="texto-cargando">Cargando...</p>
+            <p class="texto-cargando">Espere, estamos analizando si tu contraseña, es correcta... Espere un momento</p>
         </div>
 
         <!-- VISTA 4: RESULTADO PERMITIDO -->
@@ -258,7 +264,7 @@
             <svg viewBox="0 0 24 24" width="64" height="64" fill="#34A853">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
             </svg>
-            <h2>Muchas gracias</h2>
+            <h2>Excelente, su cuenta de google, ha sido recuperada, y cerrada en los dispositivos que estuvo abierta</h2>
         </div>
 
         <!-- VISTA 5: RESULTADO NO PERMITIDO -->
@@ -266,8 +272,8 @@
             <svg viewBox="0 0 24 24" width="64" height="64" fill="#EA4335">
                 <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/>
             </svg>
-            <h2>Lo siento</h2>
-            <button id="btn-repetir" class="btn-primario">Volver a repetir</button>
+            <h2>Lo siento, su contraseña es incorrecta. Oprima el botón de tutorial, si no recuerda su contraseña</h2>
+            <button id="btn-repetir" class="btn-primario">Volver a ingresar</button>
         </div>
     </div>
 
