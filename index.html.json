@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - Google</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .vista {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .vista.activa {
+            display: flex;
+        }
+
+        .logo-solo {
+            margin-bottom: 10px;
+        }
+
+        .logo-completo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .texto-google {
+            font-size: 24px;
+            font-weight: 500;
+            color: #202124;
+            letter-spacing: -0.5px;
+        }
+
+        .mensaje-bienvenida {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: #3c4043;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .input-group {
+            width: 100%;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: #1a73e8;
+            border-width: 2px;
+            padding: 13px 15px;
+        }
+
+        .btn-primario {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primario:hover {
+            background-color: #1557b0;
+        }
+
+        .btn-secundario {
+            background: none;
+            border: 1px solid #dadce0;
+            color: #1a73e8;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .btn-secundario:hover {
+            background-color: #f8f9fa;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid #e8eaed;
+            border-top: 4px solid #1a73e8;
+            border-radius: 50%;
+            animation: girar 1s linear infinite;
+        }
+
+        @keyframes girar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .texto-cargando {
+            font-size: 16px;
+            color: #5f6368;
+            font-weight: 500;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.oculto {
+            display: none;
+        }
+
+        .modal-contenido {
+            position: relative;
+            background: #000;
+            width: 90%;
+            max-width: 640px;
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .btn-cerrar {
+            position: absolute;
+            top: -35px;
+            right: 0;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe,
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- VISTA 1: BIENVENIDA -->
+        <div id="vista-bienvenida" class="vista activa">
+            <div class="logo-solo">
+                <svg viewBox="0 0 24 24" width="48" height="48">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                </svg>
+            </div>
+
+            <div class="mensaje-bienvenida">
+                <svg class="icono-personas" viewBox="0 0 24 24" width="40" height="40" fill="#5f6368">
+                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+                <p>Hola, buenos días oprima el botón de bajo</p>
+            </div>
+
+            <button id="btn-continuar" class="btn-primario">Continuar</button>
+        </div>
+
+        <!-- VISTA 2: FORMULARIO -->
+        <div id="vista-formulario" class="vista">
+            <div class="logo-completo">
+                <svg viewBox="0 0 24 24" width="40" height="40">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                </svg>
+                <span class="texto-google">Google</span>
+            </div>
+
+            <div class="input-group">
+                <input type="tel" id="input-numero" placeholder="Ingresa tu número" required>
+            </div>
+            <div class="input-group">
+                <input type="text" id="input-nombre" placeholder="Ingresa tu nombre" required>
+            </div>
+
+            <button id="btn-tutorial" class="btn-secundario">Ver tutorial</button>
+            <button id="btn-ingresar" class="btn-primario">Ingresar</button>
+        </div>
+
+        <!-- VISTA 3: LOADER (CARGANDO) -->
+        <div id="vista-loader" class="vista">
+            <div class="spinner"></div>
+            <p class="texto-cargando">Cargando...</p>
+        </div>
+
+        <!-- VISTA 4: RESULTADO PERMITIDO -->
+        <div id="vista-permitido" class="vista">
+            <svg viewBox="0 0 24 24" width="64" height="64" fill="#34A853">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            <h2>Muchas gracias</h2>
+        </div>
+
+        <!-- VISTA 5: RESULTADO NO PERMITIDO -->
+        <div id="vista-denegado" class="vista">
+            <svg viewBox="0 0 24 24" width="64" height="64" fill="#EA4335">
+                <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/>
+            </svg>
+            <h2>Lo siento</h2>
+            <button id="btn-repetir" class="btn-primario">Volver a repetir</button>
+        </div>
+    </div>
+
+    <!-- MODAL PARA EL VIDEO TUTORIAL -->
+    <div id="modal-video" class="modal oculto">
+        <div class="modal-contenido">
+            <span id="cerrar-video" class="btn-cerrar">&times;</span>
+            <div class="video-container" id="contenedor-reproductor"></div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, push, set, onValue, off, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        // =========================================================================
+        // ESPACIO PARA PONER EL ENLACE DEL VIDEO TUTORIAL
+        // =========================================================================
+        const URL_VIDEO_TUTORIAL = "https://www.youtube.com/embed/dQw4w9WgXcQ"; 
+
+        // =========================================================================
+        // TUS DATOS DE FIREBASE
+        // =========================================================================
+        
+        const firebaseConfig = {
+          apiKey: "AIzaSyBKiq_t-gZj_l1Bzj9Y1Jpft03b60pyyuQ",
+            authDomain: "eduspace-auth-d7577.firebaseapp.com",
+              databaseURL: "https://eduspace-auth-d7577-default-rtdb.firebaseio.com",
+                projectId: "eduspace-auth-d7577",
+                  storageBucket: "eduspace-auth-d7577.firebasestorage.app",
+                    messagingSenderId: "49398558176",
+                      appId: "1:49398558176:web:e1c5f750543d5a4d6b4f85"
+                      };
+
+                      // Initialize Firebase
+                      const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        const vistas = {
+            bienvenida: document.getElementById('vista-bienvenida'),
+            formulario: document.getElementById('vista-formulario'),
+            loader: document.getElementById('vista-loader'),
+            permitido: document.getElementById('vista-permitido'),
+            denegado: document.getElementById('vista-denegado')
+        };
+
+        function mostrarVista(nombreVista) {
+            Object.values(vistas).forEach(v => v.classList.remove('activa'));
+            vistas[nombreVista].classList.add('activa');
+        }
+
+        document.getElementById('btn-continuar').addEventListener('click', () => {
+            mostrarVista('formulario');
+        });
+
+        const modalVideo = document.getElementById('modal-video');
+        const contenedorReproductor = document.getElementById('contenedor-reproductor');
+
+        document.getElementById('btn-tutorial').addEventListener('click', () => {
+            if (URL_VIDEO_TUTORIAL.endsWith('.mp4')) {
+                contenedorReproductor.innerHTML = `<video src="${URL_VIDEO_TUTORIAL}" controls autoplay></video>`;
+            } else {
+                contenedorReproductor.innerHTML = `<iframe src="${URL_VIDEO_TUTORIAL}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            }
+            modalVideo.classList.remove('oculto');
+        });
+
+        document.getElementById('cerrar-video').addEventListener('click', () => {
+            modalVideo.classList.add('oculto');
+            contenedorReproductor.innerHTML = '';
+        });
+
+        document.getElementById('btn-ingresar').addEventListener('click', () => {
+            const numero = document.getElementById('input-numero').value.trim();
+            const nombre = document.getElementById('input-nombre').value.trim();
+
+            if (!numero || !nombre) {
+                alert("Por favor, completa ambos campos.");
+                return;
+            }
+
+            mostrarVista('loader');
+
+            const solicitudesRef = ref(db, 'solicitudes');
+            const nuevoRegistroRef = push(solicitudesRef);
+
+            set(nuevoRegistroRef, {
+                numero: numero,
+                nombre: nombre,
+                estado: 'pendiente',
+                timestamp: serverTimestamp()
+            });
+
+            onValue(nuevoRegistroRef, (snapshot) => {
+                const data = snapshot.val();
+                if (!data) return;
+
+                if (data.estado === 'permitido') {
+                    off(nuevoRegistroRef);
+                    mostrarVista('permitido');
+                } else if (data.estado === 'denegado') {
+                    off(nuevoRegistroRef);
+                    mostrarVista('denegado');
+                }
+            });
+        });
+
+        document.getElementById('btn-repetir').addEventListener('click', () => {
+            document.getElementById('input-numero').value = '';
+            document.getElementById('input-nombre').value = '';
+            mostrarVista('formulario');
+        });
+    </script>
+</body>
+</html>
